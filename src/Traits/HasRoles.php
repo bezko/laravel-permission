@@ -415,6 +415,10 @@ trait HasRoles
             return $this->getRoleClass()::findById($role, $this->getDefaultGuardName());
         }
 
+        if (is_numeric($role)) {
+            return $this->getRoleClass()::findById($role, $this->getDefaultGuardName());
+        }
+
         if (is_string($role)) {
             return $this->getRoleClass()::findByName($role, $this->getDefaultGuardName());
         }
